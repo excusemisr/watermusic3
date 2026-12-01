@@ -259,11 +259,14 @@ button{font-family:inherit;color:inherit}
     var CONFIG_KEY = 'wm.config.v5';
     var LEGACY_KEY = 'wm.config.v3';
     var NODES = [
-        { id: 1, name: 'Achroma Link #1', url: 'https://frost-atlas-51214.surge.sh' },
-        { id: 2, name: 'Achroma Link #2', url: 'https://river-harbor-52881.surge.sh' },
-        { id: 3, name: 'Achroma Link #3', url: 'https://sage-reef-64729.surge.sh' },
-        { id: 4, name: 'Achroma Link #4', url: 'https://lark-flint-66405.surge.sh' },
-        { id: 5, name: 'Achroma Link #5', url: 'https://palm-arch-11546.surge.sh' }
+        // The pool moonlight-entertainment.pages.dev/proxy publishes today. Five
+        // different tunnels, so when one gets filtered the next still opens.
+        // Achroma sits last: it is the host the old blocked nodes used.
+        { id: 1, name: 'Vaultedd', url: 'https://vaultedd.pages.dev/b/' },
+        { id: 2, name: 'Nexora', url: 'https://noterplusbunnyflash604755.b-cdn.net/home' },
+        { id: 3, name: 'Serum', url: 'https://s3.amazonaws.com/studypad/index.html' },
+        { id: 4, name: 'Opium', url: 'https://cdn.jsdelivr.net/gh/opiumbest/svg/index.svg' },
+        { id: 5, name: 'Achroma', url: 'https://lark-flint-66405.surge.sh' }
     ];
 
     var $ = function (id) { return document.getElementById(id); };

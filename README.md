@@ -210,7 +210,7 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 - `/proxy.html` is open again: no combination, no code, and it is linked from
   the sidebar, the top bar, the hero and the footer. It is the same hub the
   locked page serves — five
-  Achroma nodes, a custom-link field, reload, fullscreen and "open in new tab".
+  tunnel nodes (Vaultedd, Nexora, Serum, Opium, Achroma), a custom-link field, reload, fullscreen and "open in new tab".
 - A notice strip sits above the stage (the Oscar Molloy / Louis Sinclair
   warning). Edit the `<div class="notice">` block in `proxy.html` to reword it;
   the locked build reads `_vault/proxy-src.html`, so change both if the gate
