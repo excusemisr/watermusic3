@@ -7,6 +7,6 @@
    with accounts stored locally.
    ============================================================ */
 window.WM_SYNC = {
-    url: '',   // e.g. 'https://abcdefgh.supabase.co'
-    key: ''    // the project's anon / publishable key
+    url: 'https://ahyhkalptsakczsjuntj.supabase.co',   // origin only, no /rest/v1
+    key: 'sb_publishable_WRiWV8sS7ahx4epjgKydWA__l0m631G'    // paste the project's publishable (or legacy anon) key here
 };
