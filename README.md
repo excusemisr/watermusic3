@@ -235,15 +235,19 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 
 - The dock has a **Music** button, and `M` opens the same panel. It slides in
   from the right side of the page.
-- The panel frames **`https://evi.wtf/embed/<profile>`**. The normal pages
-  (`/`, `/home`, `/song/…`) send `X-Frame-Options: SAMEORIGIN` and
-  `frame-ancestors 'self'`, so the browser blocks them; the `/embed/` route
-  answers `frame-ancestors *` and loads in a frame. Verified in Chromium.
-- The profile name sits in the bar at the bottom of the panel and is saved as
-  `wm.config.v5.eviUser` (default `evi`). **Open Evi** opens the full app in a
-  tab, where the account and its session live.
-- The same panel is used by `proxy.html` (the rail music button). Panel classes
-  are prefixed `wmm-` so they cannot collide with either shell.
+- The view is **full screen**, like the game viewer. It runs `proxy.html?embed=1`
+  in a frame, so the Opium tunnel is inside it: type `evi.wtf` in the tunnel
+  and the real site opens, signed out, and the visitor makes their own account.
+- Why not frame Evi directly: `/`, `/home` and `/song/…` send
+  `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'`, so the browser
+  blocks them. Only `/embed/<profile>` allows framing, and that draws a small
+  profile card, not the site.
+- The tunnel keeps its own storage, so the Evi sign-in survives a reload and
+  every watermusic account on that browser. Nothing is pre-logged-in.
+- `proxy.html?embed=1` hides the rail, the link bar, the keys strip and the
+  status pill, so the tunnel gets the whole frame.
+- The same view is used by `proxy.html` (the rail music button). Classes are
+  prefixed `wmv-` so they cannot collide with either shell.
 
 **The locked page**
 

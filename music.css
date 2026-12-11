@@ -1,74 +1,55 @@
 /* ============================================================
-   watermusic · music side panel
-   A right-side drawer that frames the Evi embed player.
-   Classes are prefixed wmm- so nothing else can collide.
+   watermusic · music view
+   Full-screen layer that runs the Opium tunnel, so the real Evi
+   site can be opened inside it. Classes are prefixed wmv-.
    ============================================================ */
-.wmm{
-    position:fixed;z-index:78;
-    right:16px;top:92px;bottom:24px;width:340px;
+.wmv{
+    position:fixed;inset:0;z-index:120;
     display:flex;flex-direction:column;
-    border:1px solid var(--ui-line-2);
-    border-radius:18px;overflow:hidden;
-    background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 45%), rgba(10,11,15,.9);
-    box-shadow:var(--glass-edge), var(--glass-drop);
-    -webkit-backdrop-filter:blur(30px) saturate(170%);
-    backdrop-filter:blur(30px) saturate(170%);
-    transform:translateX(calc(100% + 24px));
-    opacity:0;pointer-events:none;
-    transition:transform .24s var(--ease), opacity .24s var(--ease);
+    background:#08080b;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .18s ease, visibility .18s ease;
 }
-.wmm.open{transform:none;opacity:1;pointer-events:auto}
-html[data-theme="light"] .wmm{background:rgba(255,255,255,.95)}
-html[data-glass="off"] .wmm{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+.wmv.open{opacity:1;visibility:visible;pointer-events:auto}
+body.wmv-lock{overflow:hidden}
 
 /* the dock button that opens it */
 .dock-btn.on{color:var(--mint-ink);background:var(--mint-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.22)}
 
-.wmm-head{
-    display:flex;align-items:center;gap:8px;flex:none;
-    padding:12px 10px 11px 15px;
-    border-bottom:1px solid var(--ui-line);
+.wmv-bar{
+    display:flex;align-items:center;gap:12px;flex:none;
+    height:52px;padding:0 12px 0 16px;
+    border-bottom:1px solid var(--ui-line-2);
+    background:rgba(10,11,15,.92);
 }
-.wmm-head b{font:600 14.5px/1 var(--display);letter-spacing:-.01em}
-.wmm-state{
-    font:500 10.5px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;
-    color:var(--ui-dimmer);margin-left:2px;
-    max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+.wmv-bar b{font:600 14.5px/1 var(--display);letter-spacing:-.01em;flex:none}
+.wmv-hint{
+    font:400 12.5px/1.3 var(--font);color:var(--ui-dim);
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.wmm-open{
-    margin-left:auto;font:500 12px/1 var(--font);color:var(--mint-ink);
+.wmv-hint em{font-style:normal;color:var(--mint-ink);font-weight:600}
+.wmv-link{
+    margin-left:auto;flex:none;font:500 12.5px/1 var(--font);color:var(--mint-ink);
     text-decoration:none;border-bottom:1px solid var(--mint-line);padding-bottom:2px;
 }
-.wmm-x{
-    width:26px;height:26px;flex:none;border-radius:7px;display:grid;place-items:center;
+.wmv-reload{
+    width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;
+    border:1px solid var(--ui-line);background:none;color:var(--ui-dim);cursor:pointer;
+}
+.wmv-reload svg{width:14px;height:14px}
+.wmv-reload:hover{color:var(--ui-ink);background:var(--ui-raised);border-color:var(--ui-line-2)}
+.wmv-x{
+    width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;
     border:1px solid var(--ui-line);background:none;color:var(--ui-dim);
-    cursor:pointer;font-size:15px;line-height:1;
+    cursor:pointer;font-size:17px;line-height:1;
 }
-.wmm-x:hover{color:var(--ui-ink);background:var(--ui-raised);border-color:var(--ui-line-2)}
+.wmv-x:hover{color:var(--ui-ink);background:var(--ui-raised);border-color:var(--ui-line-2)}
 
-.wmm-frame{flex:1;min-height:0;background:#0b0b0d}
-.wmm-frame iframe{width:100%;height:100%;border:0;display:block;background:#0b0b0d}
+.wmv-frame{flex:1;min-height:0;background:#04050b}
+.wmv-frame iframe{width:100%;height:100%;border:0;display:block;background:#04050b}
 
-.wmm-user{
-    display:flex;align-items:center;gap:7px;flex:none;
-    padding:9px 10px 10px;border-top:1px solid var(--ui-line);
-}
-.wmm-user label{
-    font:500 10px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;
-    color:var(--ui-dimmer);flex:none;
-}
-.wmm-user input{
-    flex:1;min-width:0;height:30px;padding:0 9px;border-radius:8px;
-    border:1px solid var(--ui-line);background:var(--ui-raised);
-    color:var(--ui-ink);font:400 12.5px/1 var(--font);outline:none;
-}
-.wmm-user input:focus{border-color:var(--mint-line)}
-.wmm-user button{
-    height:30px;padding:0 11px;border-radius:8px;cursor:pointer;
-    border:1px solid var(--ui-line-2);background:var(--ui-raised-2);color:var(--ui-ink);
-    font:500 12px/1 var(--font);
-}
-
-@media (max-width:900px){
-    .wmm{right:8px;left:8px;width:auto;top:88px;bottom:8px}
+@media (max-width:720px){
+    .wmv-bar{height:48px;gap:8px;padding:0 8px 0 12px}
+    .wmv-hint{font-size:11.5px}
+    .wmv-link{display:none}
 }

@@ -1,9 +1,11 @@
 /* ============================================================
-   watermusic · Evi music side panel
-   evi.wtf itself refuses to be framed (X-Frame-Options SAMEORIGIN,
-   frame-ancestors 'self'), but its embed route allows it:
-   https://evi.wtf/embed/<profile> answers with frame-ancestors *.
-   So the panel frames that, and the profile name is saved here.
+   watermusic · music view
+   evi.wtf refuses to be framed directly (X-Frame-Options SAMEORIGIN,
+   frame-ancestors 'self'), and its /embed/ route only draws a small
+   profile card. So the music view is full screen and runs the Opium
+   tunnel: type evi.wtf there once and the real site opens inside it.
+   The tunnel keeps its own storage, so the Evi sign-in survives a
+   reload and every watermusic account on this browser.
    ============================================================ */
 (function () {
     'use strict';
@@ -12,69 +14,53 @@
 
     var config = {};
     try { config = JSON.parse(localStorage.getItem(CONFIG_KEY) || localStorage.getItem(LEGACY_KEY) || '{}') || {}; } catch (e) { config = {}; }
-    function saveConfig() { try { localStorage.setItem(CONFIG_KEY, JSON.stringify(config)); } catch (e) { } }
 
-    function clean(name) { return String(name || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 40); }
-    var user = clean(config.eviUser) || 'evi';
-
-    var panel = document.createElement('aside');
-    panel.className = 'wmm';
-    panel.id = 'wmm';
-    panel.setAttribute('aria-label', 'Music');
-    panel.setAttribute('aria-hidden', 'true');
-    panel.innerHTML =
-        '<div class="wmm-head">' +
-        '<b>Music</b><span class="wmm-state" id="wmmState">Evi</span>' +
-        '<a class="wmm-open" href="https://evi.wtf/home" target="_blank" rel="noopener">Open Evi</a>' +
-        '<button type="button" class="wmm-x" id="wmmClose" aria-label="Close music">&times;</button>' +
+    var view = document.createElement('section');
+    view.className = 'wmv';
+    view.id = 'wmv';
+    view.setAttribute('role', 'dialog');
+    view.setAttribute('aria-modal', 'true');
+    view.setAttribute('aria-label', 'Music');
+    view.setAttribute('aria-hidden', 'true');
+    view.innerHTML =
+        '<div class="wmv-bar">' +
+        '<b>Music</b>' +
+        '<span class="wmv-hint">Type <em>evi.wtf</em>, then sign in. It stays signed in.</span>' +
+        '<a class="wmv-link" href="https://evi.wtf/home" target="_blank" rel="noopener">Open in a tab</a>' +
+        '<button type="button" class="wmv-reload" id="wmvReload" aria-label="Reload the tunnel" title="Reload the tunnel">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' +
+        '</button>' +
+        '<button type="button" class="wmv-x" id="wmvClose" aria-label="Close music">&times;</button>' +
         '</div>' +
-        '<div class="wmm-frame"><iframe id="wmmFrame" title="Evi player" allow="autoplay; clipboard-write; encrypted-media; fullscreen"></iframe></div>' +
-        '<form class="wmm-user" id="wmmUser">' +
-        '<label for="wmmName">Evi profile</label>' +
-        '<input id="wmmName" type="text" spellcheck="false" autocomplete="off" aria-label="Evi profile name">' +
-        '<button type="submit">Load</button>' +
-        '</form>';
-    document.body.appendChild(panel);
+        '<div class="wmv-frame"><iframe id="wmvFrame" title="Evi through the tunnel" allow="autoplay; clipboard-write; encrypted-media; fullscreen; microphone; camera"></iframe></div>';
+    document.body.appendChild(view);
 
-    var frame = panel.querySelector('#wmmFrame');
-    var nameInput = panel.querySelector('#wmmName');
-    var stateLabel = panel.querySelector('#wmmState');
-
-    function load() {
-        frame.src = 'https://evi.wtf/embed/' + encodeURIComponent(user);
-        nameInput.value = user;
-        stateLabel.textContent = user;
-    }
+    var frame = view.querySelector('#wmvFrame');
 
     function open() {
-        panel.classList.add('open');
-        panel.setAttribute('aria-hidden', 'false');
+        view.classList.add('open');
+        view.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('wmv-lock');
         document.querySelectorAll('[data-music-toggle]').forEach(function (b) {
             b.classList.add('on');
             b.setAttribute('aria-expanded', 'true');
         });
-        if (!frame.getAttribute('src')) load();
+        if (!frame.getAttribute('src')) frame.src = './proxy.html?embed=1';
     }
     function close() {
-        panel.classList.remove('open');
-        panel.setAttribute('aria-hidden', 'true');
+        view.classList.remove('open');
+        view.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('wmv-lock');
         document.querySelectorAll('[data-music-toggle]').forEach(function (b) {
             b.classList.remove('on');
             b.setAttribute('aria-expanded', 'false');
         });
     }
-    function toggle() { panel.classList.contains('open') ? close() : open(); }
+    function toggle() { view.classList.contains('open') ? close() : open(); }
 
-    panel.querySelector('#wmmClose').addEventListener('click', close);
-
-    panel.querySelector('#wmmUser').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var next = clean(nameInput.value);
-        if (!next) { nameInput.focus(); return; }
-        user = next;
-        config.eviUser = next;
-        saveConfig();
-        load();
+    view.querySelector('#wmvClose').addEventListener('click', close);
+    view.querySelector('#wmvReload').addEventListener('click', function () {
+        if (frame.getAttribute('src')) frame.src = frame.getAttribute('src');
     });
 
     document.addEventListener('click', function (e) {
@@ -90,8 +76,8 @@
         if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
         if (config.panicKey && e.key.toLowerCase() === String(config.panicKey).toLowerCase()) return;
         if (e.key.toLowerCase() === 'm') { e.preventDefault(); toggle(); return; }
-        if (e.key === 'Escape' && panel.classList.contains('open')) close();
+        if (e.key === 'Escape' && view.classList.contains('open')) close();
     });
 
-    window.wmMusic = { open: open, close: close, toggle: toggle, load: load };
+    window.wmMusic = { open: open, close: close, toggle: toggle };
 })();

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./music.css?v=3">
+<link rel="stylesheet" href="./music.css?v=6">
 <style>
 :root{
     --bg:#08080b;
@@ -255,6 +255,12 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     .veil h1{font-size:19px}
     .music{right:8px;left:8px;bottom:8px;width:auto}
 }
+/* ?embed=1 — the frame only, for the music view */
+body.embed .rail,body.embed .command,body.embed .keys,body.embed .pill,body.embed .joke{display:none}
+body.embed .deck{grid-template-columns:minmax(0,1fr)}
+body.embed .main{padding:0;gap:0}
+body.embed .stage{margin:0;border:0;border-radius:0}
+
 @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
@@ -501,12 +507,11 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
 
     $('pillNext').addEventListener('click', function () { nextNode('you asked'); });
 
-    $('goForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var raw = $('urlInput').value.trim();
-        if (!raw) { $('urlInput').focus(); return; }
-        var url = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
-        try { url = new URL(url).href; } catch (err) { $('urlInput').focus(); return; }
+    function openLink(raw) {
+        var value = String(raw || '').trim();
+        if (!value) return false;
+        var url = /^https?:\/\//i.test(value) ? value : 'https://' + value;
+        try { url = new URL(url).href; } catch (err) { return false; }
         armed = true;
         loaded = false;
         openedAt = Date.now();
@@ -515,6 +520,12 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
         setVeil('custom link', 'Opening the link…', url.slice(0, 90),
             '<button type="button" data-pop="1">Open in new tab</button>', true);
         frame.src = url;
+        return true;
+    }
+
+    $('goForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!openLink($('urlInput').value)) $('urlInput').focus();
     });
 
     $('veilActs').addEventListener('click', function (e) {
@@ -576,9 +587,12 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     /* ---------- boot: open Opium straight away ---------- */
     renderRail();
     setPill('starting');
-    open(current);
+    /* ?open=<url> sends the tunnel straight at a site, ?embed=1 drops the chrome */
+    if (params.get('embed') === '1') document.body.classList.add('embed');
+    var startUrl = params.get('open');
+    if (!startUrl || !openLink(startUrl)) open(current);
 })();
 </script>
-<script src="./music.js?v=3"></script>
+<script src="./music.js?v=6"></script>
 </body>
 </html>
