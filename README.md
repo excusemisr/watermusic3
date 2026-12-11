@@ -217,8 +217,8 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
   hub moves to the next one by itself, so a dead tunnel never leaves a blank
   frame. Only tunnels that answered are listed — Nexora returned 404 and
   Achroma 451 (blocked), so both left the rail on 11 December.
-- Layout: a left rail of node tabs (letter, name on hover, mint on the
-  active one), the link bar above the stage, and a floating pill at the bottom
+- Layout: a left rail of node tabs that show the letter **and the name**
+  (mint on the active one), the link bar above the stage, and a floating pill at the bottom
   of the stage with the node name, the load time and a *next tunnel* button.
   Keys: `1`–`3` tunnels, `/` link, `R` reload, `F` fullscreen, `M` music.
 - **Evi music dock.** Evi refuses to be framed (`frame-ancestors 'self'`), so
@@ -230,6 +230,19 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 - The Oscar Molloy / Louis Sinclair line now sits in the idle state of the
   stage. Edit it in the `#veil` block of `proxy.html`; the locked build reads
   `_vault/proxy-src.html`, so change both if the gate should say the same thing.
+
+**Music panel — `music.js` + `music.css`**
+
+- The dock has a **Music** button, and `M` opens the same panel. It slides in
+  from the right side of the page.
+- Evi cannot be framed: `evi.wtf` sends `X-Frame-Options: SAMEORIGIN` and
+  `frame-ancestors 'self'`, so the browser refuses an iframe of it. The panel
+  uses the Evi partner API instead — search, artwork, and playback from the
+  signed stream link.
+- It needs a **publishable** key (`evi_pk_…`) that Evi has registered for this
+  site. Paste it in the panel; it is kept in `wm.config.v5.eviKey`, in that
+  browser only. Without a key the panel shows the two steps and a link.
+- Panel classes are prefixed `wmm-` so they cannot collide with the shell.
 
 **The locked page**
 

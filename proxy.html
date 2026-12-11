@@ -25,7 +25,7 @@
     --border:rgba(255,255,255,.1);
     --border-strong:rgba(255,255,255,.2);
     --blur:16px;
-    --rail:78px;
+    --rail:152px;
     --radius:18px;
     --font:'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono:'JetBrains Mono', ui-monospace, monospace;
@@ -60,47 +60,45 @@ input{font-family:inherit}
 
 /* ---- left rail ---- */
 .rail{
-    display:flex;flex-direction:column;align-items:center;gap:7px;
-    padding:13px 0 12px;background:var(--glass-solid);
+    display:flex;flex-direction:column;align-items:stretch;gap:5px;
+    padding:12px 10px;background:var(--glass-solid);
     border-right:1px solid var(--border);
 }
 .logo{
     width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
     background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:19px;
-    letter-spacing:-.03em;flex:none;
+    letter-spacing:-.03em;flex:none;align-self:flex-start;margin:0 0 4px 2px;
 }
-.rail .rule{width:22px;height:1px;background:var(--border);margin:3px 0 1px;flex:none}
-.rail-nodes{display:flex;flex-direction:column;gap:6px;flex:none}
+.rail-cap{
+    font:500 9.5px/1 var(--font-mono);letter-spacing:.15em;text-transform:uppercase;
+    color:var(--muted-2);padding:0 0 3px 5px;
+}
+.rail-nodes{display:flex;flex-direction:column;gap:4px;flex:none}
 .node-tab{
-    position:relative;width:46px;height:46px;border-radius:15px;flex:none;
-    display:grid;place-items:center;cursor:pointer;
+    position:relative;width:100%;height:42px;border-radius:12px;flex:none;
+    display:flex;align-items:center;gap:9px;padding:0 9px;cursor:pointer;
     background:var(--glass);border:1px solid var(--border);color:var(--muted);
-    transition:background .15s, color .15s, border-color .15s, transform .15s;
+    transition:background .15s, color .15s, border-color .15s;
+    font-size:12.8px;font-weight:550;letter-spacing:-.005em;text-align:left;
 }
-.node-tab em{font-style:normal;font-weight:600;font-size:13px;letter-spacing:.02em}
-.node-tab:hover{color:var(--text);background:var(--glass-strong);border-color:var(--border-strong);transform:translateY(-1px)}
+.node-tab em{
+    font-style:normal;font-weight:700;font-size:11px;letter-spacing:.02em;
+    width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;
+    background:var(--glass-strong);color:var(--muted-2);transition:background .15s, color .15s;
+}
+.node-tab span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-tab:hover{color:var(--text);background:var(--glass-strong);border-color:var(--border-strong)}
 .node-tab.on{background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.62);color:var(--accent)}
+.node-tab.on em{background:var(--accent);color:var(--accent-ink)}
 .node-tab.on::after{
-    content:"";position:absolute;left:-9px;top:50%;transform:translateY(-50%);
-    width:3px;height:20px;border-radius:0 3px 3px 0;background:var(--accent);
+    content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);
+    width:3px;height:22px;border-radius:0 3px 3px 0;background:var(--accent);
 }
 .node-tab.slow{opacity:.45}
-.node-tab.slow::before{
-    content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;
-    background:var(--muted-2);
-}
-.node-tab[data-name]::before{
-    content:attr(data-name);position:absolute;left:calc(100% + 9px);top:50%;z-index:30;
-    transform:translateY(-50%) scale(.96);transform-origin:left center;
-    padding:5px 9px;border-radius:7px;white-space:nowrap;
-    background:var(--glass-solid);border:1px solid var(--border-strong);color:var(--text);
-    font-size:11.5px;font-weight:550;opacity:0;pointer-events:none;
-    transition:opacity .12s, transform .12s;box-shadow:0 14px 30px -18px rgba(0,0,0,.9);
-}
-.node-tab:hover::before,.node-tab:focus-visible::before{opacity:1;transform:translateY(-50%) scale(1)}
+.node-tab.slow span::after{content:" · slow";font-size:10.5px;color:var(--muted-2)}
 .rail-spacer{flex:1}
 .rail-btn{
-    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;align-self:flex-start;
     background:transparent;border:1px solid transparent;color:var(--muted-2);cursor:pointer;
     transition:color .15s, background .15s, border-color .15s;
 }
@@ -285,8 +283,8 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
 
 /* ============ responsive ============ */
 @media (max-width:900px){
-    :root{--rail:66px}
-    .node-tab{width:42px;height:42px;border-radius:13px}
+    :root{--rail:140px}
+    .node-tab{height:40px}
     .cmd-key{display:none}
 }
 @media (max-width:720px){
@@ -296,10 +294,10 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
         padding:9px 10px;border-right:none;border-bottom:1px solid var(--border);
         overflow-x:auto;
     }
-    .rail .rule,.rail-spacer{display:none}
+    .rail .rule,.rail-spacer,.rail-cap{display:none}
     .rail-nodes{flex-direction:row;gap:6px}
-    .node-tab{width:38px;height:38px;border-radius:11px}
-    .node-tab[data-name]::before{display:none}
+    .node-tab{width:auto;height:38px;border-radius:11px;padding:0 11px 0 6px;gap:7px}
+    .node-tab.on::after{display:none}
     .keys{display:none}
     .node-tab.on::after{display:none}
     .rail-btn{width:38px;height:38px}
@@ -321,7 +319,7 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
 <div class="deck">
     <nav class="rail" aria-label="Tunnels">
         <a class="logo" href="./index.html" title="Back to games" aria-label="Back to games">w</a>
-        <span class="rule" aria-hidden="true"></span>
+        <span class="rail-cap">Tunnels</span>
         <div class="rail-nodes" id="railNodes"></div>
         <span class="rail-spacer"></span>
         <button class="rail-btn" id="musicBtn" type="button" title="Evi music (M)" aria-label="Evi music">
@@ -474,7 +472,7 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
         $('railNodes').innerHTML = NODES.map(function (n) {
             var cls = 'node-tab' + (n.key === current.key ? ' on' : '') + (tried[n.key] ? ' slow' : '');
             return '<button type="button" class="' + cls + '" data-node="' + n.key + '" data-name="' + n.name + '" title="' + n.name + '" aria-label="' + n.name + '">' +
-                '<em>' + n.letter + '</em></button>';
+                '<em>' + n.letter + '</em><span>' + n.name + '</span></button>';
         }).join('');
     }
 
