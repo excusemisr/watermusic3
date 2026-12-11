@@ -209,12 +209,27 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 
 - `/proxy.html` is open again: no combination, no code, and it is linked from
   the sidebar, the top bar, the hero and the footer. It is the same hub the
-  locked page serves — five
-  tunnel nodes (Vaultedd, Nexora, Serum, Opium, Achroma), a custom-link field, reload, fullscreen and "open in new tab".
-- A notice strip sits above the stage (the Oscar Molloy / Louis Sinclair
-  warning). Edit the `<div class="notice">` block in `proxy.html` to reword it;
-  the locked build reads `_vault/proxy-src.html`, so change both if the gate
-  should say the same thing.
+  locked page serves — three live tunnel nodes (Opium, Vaultedd, Serum), a
+  custom-link field, reload, fullscreen and "open in new tab".
+- **Opium is the default tunnel and opens on its own on every visit.** The page
+  no longer remembers the last node you picked; `?node=vaultedd` still forces
+  one. A node that has not painted in 11 s is marked slow in the rail and the
+  hub moves to the next one by itself, so a dead tunnel never leaves a blank
+  frame. Only tunnels that answered are listed — Nexora returned 404 and
+  Achroma 451 (blocked), so both left the rail on 11 December.
+- Layout: a left rail of node tabs (letter, name on hover, mint on the
+  active one), the link bar above the stage, and a floating pill at the bottom
+  of the stage with the node name, the load time and a *next tunnel* button.
+  Keys: `1`–`3` tunnels, `/` link, `R` reload, `F` fullscreen, `M` music.
+- **Evi music dock.** Evi refuses to be framed (`frame-ancestors 'self'`), so
+  the dock uses its API instead: search, artwork and playback through the
+  signed stream link. The API answers only a **publishable** key (`evi_pk_…`)
+  from an origin registered with Evi, so the key is pasted into the dock and
+  kept in `wm.config.v5.eviKey` — that browser only, never in the repo.
+  Without a key the dock shows the two steps and a link to evi.wtf.
+- The Oscar Molloy / Louis Sinclair line now sits in the idle state of the
+  stage. Edit it in the `#veil` block of `proxy.html`; the locked build reads
+  `_vault/proxy-src.html`, so change both if the gate should say the same thing.
 
 **The locked page**
 
