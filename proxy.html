@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./music.css?v=3">
 <style>
 :root{
     --bg:#08080b;
@@ -29,6 +30,20 @@
     --radius:18px;
     --font:'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono:'JetBrains Mono', ui-monospace, monospace;
+    --ui-line:rgba(255,255,255,.085);
+    --ui-line-2:rgba(255,255,255,.16);
+    --ui-ink:var(--text);
+    --ui-dim:var(--muted);
+    --ui-dimmer:var(--muted-2);
+    --ui-raised:var(--glass-strong);
+    --ui-raised-2:rgba(255,255,255,.09);
+    --mint:var(--accent);
+    --mint-ink:var(--accent);
+    --mint-soft:rgba(var(--accent-rgb),.13);
+    --mint-line:rgba(var(--accent-rgb),.34);
+    --display:var(--font);
+    --ease:cubic-bezier(.22,.9,.24,1);
+    --solid:var(--glass-solid);
 }
 html[data-theme="amoled"]{--bg:#000;--glass-solid:#070707}
 html[data-theme="ocean"]{--bg:#04121c;--glass-solid:#0a1a24}
@@ -211,76 +226,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
 .pill .mini:hover{background:rgba(var(--accent-rgb),.2);border-color:rgba(var(--accent-rgb),.5)}
 .pill .mini svg{width:13px;height:13px}
 
-/* ============ music dock ============ */
-.music{
-    position:fixed;right:14px;bottom:14px;z-index:60;width:344px;max-width:calc(100vw - 28px);
-    border-radius:17px;overflow:hidden;display:flex;flex-direction:column;
-    background:var(--glass-solid);border:1px solid var(--border-strong);
-    box-shadow:0 34px 70px -30px rgba(0,0,0,.85);
-    transform:translateY(14px) scale(.985);opacity:0;pointer-events:none;
-    transition:transform .2s ease, opacity .2s ease;
-}
-.music.open{transform:none;opacity:1;pointer-events:auto}
-.music-head{display:flex;align-items:center;gap:8px;padding:11px 11px 10px 14px;border-bottom:1px solid var(--border)}
-.music-head .badge{font-weight:650;font-size:13.5px;letter-spacing:-.01em}
-.music-head .state{font:500 10.5px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin-left:auto}
-.music-head .x{width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--glass);color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:15px;line-height:1}
-.music-head .x:hover{color:var(--text);border-color:var(--border-strong)}
-.music-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:10px;max-height:min(62vh,470px);overflow:auto}
-.music .find{display:flex;gap:7px}
-.music .find input{
-    flex:1;min-width:0;height:36px;padding:0 11px;border-radius:10px;
-    background:var(--glass);border:1px solid var(--border);color:var(--text);
-    font-size:13px;outline:none;
-}
-.music .find input:focus{border-color:var(--border-strong);background:var(--glass-strong)}
-.music .find button{
-    height:36px;padding:0 13px;border-radius:10px;border:none;cursor:pointer;
-    background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:12.5px;
-}
-.music .msg{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0}
-.music .msg b{color:var(--text);font-weight:600}
-.music .step{display:flex;gap:8px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-.music .step i{
-    font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;
-    display:grid;place-items:center;font:600 10px var(--font-mono);
-    background:rgba(var(--accent-rgb),.14);color:var(--accent);margin-top:1px;
-}
-.music .keyrow{display:flex;gap:7px}
-.music .keyrow input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:9px;background:var(--glass);border:1px solid var(--border);color:var(--text);font:400 12px var(--font-mono);outline:none}
-.music .keyrow button{height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--border);background:var(--glass-strong);color:var(--text);font-size:12px;cursor:pointer}
-.music .link{
-    align-self:flex-start;font-size:12.5px;color:var(--accent);
-    border-bottom:1px solid rgba(var(--accent-rgb),.45);padding-bottom:1px;
-}
-.res{display:flex;flex-direction:column;gap:2px}
-.res button{
-    display:flex;align-items:center;gap:9px;width:100%;padding:6px;border-radius:9px;
-    background:none;border:none;cursor:pointer;text-align:left;color:var(--text);
-}
-.res button:hover{background:rgba(var(--text-rgb),.07)}
-.res img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none;background:var(--glass-strong)}
-.res .t{min-width:0;flex:1}
-.res .t b{display:block;font-weight:550;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res .t span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.res .d{font:500 10.5px var(--font-mono);color:var(--muted-2);flex:none}
-.now{
-    display:flex;align-items:center;gap:10px;padding:9px;border-radius:11px;
-    background:var(--glass);border:1px solid var(--border);
-}
-.now img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none;background:var(--glass-strong)}
-.now .n{min-width:0;flex:1}
-.now .n b{display:block;font-size:12.6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now .n span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now .play{
-    width:32px;height:32px;border-radius:50%;flex:none;border:none;cursor:pointer;
-    background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
-}
-.now .play svg{width:13px;height:13px}
-.track-line{height:3px;border-radius:99px;background:rgba(var(--text-rgb),.12);overflow:hidden}
-.track-line i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
-.credit{font-size:10.5px;color:var(--muted-2);line-height:1.4}
-
 /* ============ responsive ============ */
 @media (max-width:900px){
     :root{--rail:140px}
@@ -322,7 +267,7 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
         <span class="rail-cap">Tunnels</span>
         <div class="rail-nodes" id="railNodes"></div>
         <span class="rail-spacer"></span>
-        <button class="rail-btn" id="musicBtn" type="button" title="Evi music (M)" aria-label="Evi music">
+        <button class="rail-btn" id="musicBtn" type="button" data-music-toggle aria-expanded="false" title="Evi music (M)" aria-label="Evi music">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
         </button>
         <a class="rail-btn" href="./index.html" title="Games" aria-label="Games">
@@ -387,15 +332,7 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     </div>
 </div>
 
-<aside class="music" id="musicPanel" aria-hidden="true" aria-label="Evi music">
-    <div class="music-head">
-        <span class="badge">Evi</span>
-        <span class="state" id="musicState">offline</span>
-        <button class="x" id="musicClose" type="button" aria-label="Close music">×</button>
-    </div>
-    <div class="music-body" id="musicBody"></div>
-</aside>
-<audio id="player" preload="none"></audio>
+
 
 <script>
 (function () {
@@ -403,7 +340,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
 
     var CONFIG_KEY = 'wm.config.v5';
     var LEGACY_KEY = 'wm.config.v3';
-    var EVI_API = 'https://evi.wtf/partners/deceit/api/v1';
 
     /* Opium is first, so a fresh visit opens it. Only tunnels that answer
        today are listed: Nexora (404) and Achroma (451) went down. */
@@ -418,7 +354,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     var $ = function (id) { return document.getElementById(id); };
     var frame = $('frame');
     var veil = $('veil');
-    var player = $('player');
 
     /* ---------- shared settings from the main app ---------- */
     var config = {};
@@ -634,161 +569,8 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
         if (typing) return;
         if (e.key === 'r' || e.key === 'R') { $('reloadBtn').click(); return; }
         if (e.key === 'f' || e.key === 'F') { $('fullBtn').click(); return; }
-        if (e.key === 'm' || e.key === 'M') { toggleMusic(); return; }
         if (e.key === 'Escape') { closeMusic(); return; }
         if (/^[0-9]$/.test(e.key)) { var n = NODES[Number(e.key) - 1]; if (n) open(n); }
-    });
-
-    /* ---------- Evi music dock ---------- */
-    var musicPanel = $('musicPanel');
-    var musicBody = $('musicBody');
-    var musicState = $('musicState');
-    var eviKey = config.eviKey || '';
-    var queue = [];
-    var queueIndex = -1;
-    var playing = false;
-
-    function toggleMusic() {
-        if (musicPanel.classList.contains('open')) closeMusic(); else openMusic();
-    }
-    function openMusic() {
-        musicPanel.classList.add('open');
-        musicPanel.setAttribute('aria-hidden', 'false');
-        $('musicBtn').classList.add('on');
-        renderMusic();
-    }
-    function closeMusic() {
-        musicPanel.classList.remove('open');
-        musicPanel.setAttribute('aria-hidden', 'true');
-        $('musicBtn').classList.remove('on');
-    }
-    $('musicBtn').addEventListener('click', toggleMusic);
-    $('musicClose').addEventListener('click', closeMusic);
-
-    function esc(s) {
-        return String(s || '').replace(/[&<>"']/g, function (c) {
-            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-        });
-    }
-    function mmss(ms) {
-        var s = Math.max(0, Math.round((ms || 0) / 1000));
-        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-    }
-
-    function renderMusic() {
-        if (!eviKey) {
-            musicState.textContent = 'needs a key';
-            musicBody.innerHTML =
-                '<p class="msg"><b>Evi needs a key from Evi.</b> The music API only answers a site that Evi has registered.</p>' +
-                '<div class="step"><i>1</i><span>Ask Evi for a <b>publishable</b> key (<code>evi_pk_…</code>) and give them this site’s address.</span></div>' +
-                '<div class="step"><i>2</i><span>Paste the key here. It stays in this browser only.</span></div>' +
-                '<div class="keyrow"><input id="keyInput" type="text" placeholder="evi_pk_…" spellcheck="false" autocomplete="off"><button id="keySave" type="button">Save</button></div>' +
-                '<a class="link" href="https://evi.wtf/home" target="_blank" rel="noopener">Open Evi in a new tab</a>' +
-                '<p class="credit">Evi blocks its own player inside other pages, so the dock plays tracks through the API instead.</p>';
-            $('keySave').addEventListener('click', function () {
-                var v = $('keyInput').value.trim();
-                if (!/^evi_pk_/.test(v)) { $('keyInput').focus(); $('keyInput').style.borderColor = '#ff6b6b'; return; }
-                eviKey = v;
-                config.eviKey = v;
-                saveConfig();
-                renderMusic();
-            });
-            return;
-        }
-        musicState.textContent = playing ? 'playing' : 'ready';
-        musicBody.innerHTML =
-            '<form class="find" id="eviFind"><input id="eviQuery" type="search" placeholder="Search a song or artist…" autocomplete="off"><button type="submit">Find</button></form>' +
-            '<div id="eviNow"></div>' +
-            '<div class="res" id="eviRes"></div>' +
-            '<div class="track-line" id="eviLine"><i></i></div>' +
-            '<p class="credit">Catalogue and audio by <a class="link" href="https://evi.wtf" target="_blank" rel="noopener">evi.wtf</a>. Stream links expire after a few minutes.</p>';
-        $('eviFind').addEventListener('submit', function (e) {
-            e.preventDefault();
-            eviSearch($('eviQuery').value.trim());
-        });
-        paintNow();
-    }
-
-    function eviSearch(q) {
-        if (!q) return;
-        var res = $('eviRes');
-        if (res) res.innerHTML = '<p class="msg">Searching…</p>';
-        fetch(EVI_API + '/search?q=' + encodeURIComponent(q.slice(0, 120)) + '&limit=12', {
-            headers: { Authorization: 'Bearer ' + eviKey }
-        }).then(function (r) { return r.json().then(function (body) { return { ok: r.ok, body: body, status: r.status }; }); })
-            .then(function (out) {
-                if (!out.ok) {
-                    var code = (out.body && out.body.error && out.body.error.code) || ('http ' + out.status);
-                    var hint = code === 'origin_not_allowed' || code === 'origin_required'
-                        ? 'Evi has not registered this site’s address. Ask Evi to add it.'
-                        : code === 'invalid_api_key' || code === 'api_key_required'
-                            ? 'That key is not valid. Paste a publishable key that starts with evi_pk_.'
-                            : 'Evi said: ' + code + '.';
-                    if (res) res.innerHTML = '<p class="msg">' + esc(hint) + '</p>';
-                    return;
-                }
-                queue = ((out.body.data && out.body.data.items) || []);
-                if (!queue.length) { if (res) res.innerHTML = '<p class="msg">No tracks for that search.</p>'; return; }
-                if (res) {
-                    res.innerHTML = queue.map(function (t, i) {
-                        return '<button type="button" data-track="' + i + '">' +
-                            '<img src="' + esc(t.artwork && t.artwork.small) + '" alt="" loading="lazy">' +
-                            '<span class="t"><b>' + esc(t.title) + '</b><span>' + esc(t.artist) + '</span></span>' +
-                            '<span class="d">' + mmss(t.duration_ms) + '</span></button>';
-                    }).join('');
-                    res.querySelectorAll('[data-track]').forEach(function (b) {
-                        b.addEventListener('click', function () { playTrack(Number(b.getAttribute('data-track'))); });
-                    });
-                }
-                playTrack(0);
-            })
-            .catch(function () {
-                if (res) res.innerHTML = '<p class="msg">No answer from Evi. Check the connection, or that the key is still live.</p>';
-            });
-    }
-
-    function playTrack(i) {
-        var t = queue[i];
-        if (!t || !t.audio || !t.audio.stream_url) return;
-        queueIndex = i;
-        player.src = t.audio.stream_url;
-        player.play().then(function () { playing = true; musicState.textContent = 'playing'; paintNow(); })
-            .catch(function () { playing = false; paintNow(); });
-    }
-
-    function paintNow() {
-        var box = $('eviNow');
-        if (!box) return;
-        var t = queue[queueIndex];
-        if (!t) { box.innerHTML = '<p class="msg">Pick a track, or search first.</p>'; return; }
-        box.innerHTML = '<div class="now">' +
-            '<img src="' + esc(t.artwork && t.artwork.small) + '" alt="">' +
-            '<span class="n"><b>' + esc(t.title) + '</b><span>' + esc(t.artist) + '</span></span>' +
-            '<button class="play" id="eviPlay" type="button" aria-label="Play or pause">' +
-            (player.paused
-                ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>'
-                : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>') +
-            '</button></div>';
-        $('eviPlay').addEventListener('click', function () {
-            if (player.paused) player.play(); else player.pause();
-        });
-    }
-
-    player.addEventListener('play', function () { playing = true; musicState.textContent = 'playing'; paintNow(); });
-    player.addEventListener('pause', function () { playing = false; musicState.textContent = 'ready'; paintNow(); });
-    player.addEventListener('timeupdate', function () {
-        var line = $('eviLine');
-        if (!line || !player.duration) return;
-        line.querySelector('i').style.width = ((player.currentTime / player.duration) * 100).toFixed(1) + '%';
-    });
-    player.addEventListener('ended', function () {
-        if (queueIndex + 1 < queue.length) playTrack(queueIndex + 1); else { playing = false; paintNow(); }
-    });
-    player.addEventListener('error', function () {
-        if (!player.src) return;
-        musicState.textContent = 'link expired';
-        var res = $('eviRes');
-        if (res) res.innerHTML = '<p class="msg">That stream link expired. Search again for a fresh one.</p>';
     });
 
     /* ---------- boot: open Opium straight away ---------- */
@@ -797,5 +579,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     open(current);
 })();
 </script>
+<script src="./music.js?v=3"></script>
 </body>
 </html>

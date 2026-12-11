@@ -235,14 +235,15 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 
 - The dock has a **Music** button, and `M` opens the same panel. It slides in
   from the right side of the page.
-- Evi cannot be framed: `evi.wtf` sends `X-Frame-Options: SAMEORIGIN` and
-  `frame-ancestors 'self'`, so the browser refuses an iframe of it. The panel
-  uses the Evi partner API instead — search, artwork, and playback from the
-  signed stream link.
-- It needs a **publishable** key (`evi_pk_…`) that Evi has registered for this
-  site. Paste it in the panel; it is kept in `wm.config.v5.eviKey`, in that
-  browser only. Without a key the panel shows the two steps and a link.
-- Panel classes are prefixed `wmm-` so they cannot collide with the shell.
+- The panel frames **`https://evi.wtf/embed/<profile>`**. The normal pages
+  (`/`, `/home`, `/song/…`) send `X-Frame-Options: SAMEORIGIN` and
+  `frame-ancestors 'self'`, so the browser blocks them; the `/embed/` route
+  answers `frame-ancestors *` and loads in a frame. Verified in Chromium.
+- The profile name sits in the bar at the bottom of the panel and is saved as
+  `wm.config.v5.eviUser` (default `evi`). **Open Evi** opens the full app in a
+  tab, where the account and its session live.
+- The same panel is used by `proxy.html` (the rail music button). Panel classes
+  are prefixed `wmm-` so they cannot collide with either shell.
 
 **The locked page**
 
