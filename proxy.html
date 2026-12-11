@@ -170,7 +170,7 @@ input{font-family:inherit}
     align-items:center;justify-content:center;gap:13px;padding:26px;text-align:center;
     background:rgba(5,6,12,.96);color:var(--text);transition:opacity .28s;
 }
-.veil.hide{opacity:0;pointer-events:none}
+.veil.hide{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .28s, visibility .28s}
 .veil .kicker{
     font:500 11px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;
     color:var(--muted-2);
@@ -521,6 +521,8 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     function done() {
         if (!armed || loaded) return;
         loaded = true;
+        tried[current.key] = false;
+        renderRail();
         clearTimeout(slowTimer);
         veil.classList.add('hide');
         var secs = ((Date.now() - openedAt) / 1000).toFixed(1);
@@ -529,13 +531,26 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
 
     function nextNode(reason) {
         var i = NODES.indexOf(current);
-        for (var step = 1; step <= NODES.length; step++) {
+        for (var step = 1; step < NODES.length; step++) {
             var cand = NODES[(i + step) % NODES.length];
-            if (!tried[cand.key] || step === NODES.length) {
-                open(cand, { retry: true, note: (reason ? 'Last one: ' + reason + '. ' : '') + 'Switching tunnel.' });
+            if (!tried[cand.key]) {
+                open(cand, { retry: true, note: (reason ? 'No answer yet. ' : '') + 'Moving to ' + cand.name + '.' });
                 return;
             }
         }
+        stall();
+    }
+
+    /* every tunnel in the list has now been tried */
+    function stall() {
+        clearTimeout(slowTimer);
+        armed = false;
+        loaded = false;
+        setPill('no answer');
+        setVeil('no tunnel', 'No tunnel answered',
+            'Each listed tunnel is slow or blocked right now. Try again, or open one in its own tab.',
+            '<button type="button" data-retry="1">Try again</button>' +
+            '<button type="button" data-pop="1">Open in new tab</button>', false);
     }
 
     frame.addEventListener('load', function () {
@@ -575,6 +590,7 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
             return;
         }
         if (e.target.closest('[data-next]')) nextNode('you asked');
+        if (e.target.closest('[data-retry]')) { tried = {}; renderRail(); open(current, { retry: true }); }
     });
 
     $('reloadBtn').addEventListener('click', function () {
