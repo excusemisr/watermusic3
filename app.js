@@ -88,7 +88,7 @@
         '554', '559', '569', '585', '883'
     ]);
     // work, but only when they get their own tab
-    const FORCE_TAB_IDS = new Set(['264', '26', '44', '448', '883']);
+    const FORCE_TAB_IDS = new Set(['264', '26', '44', '448']);
     // what to show if recommended.html cannot be read (file:// or offline)
     const RECOMMENDED_FALLBACK = [
         { id: '179', name: 'Soundboard' },
