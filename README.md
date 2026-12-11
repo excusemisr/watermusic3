@@ -227,20 +227,19 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 
 **Music panel — `music.js` + `music.css`**
 
-- The dock has a **Music** button, and `M` opens the same view. It fills the
-  window, like the game viewer.
-- The view is **full screen**, like the game viewer. It shows the live Evi
-  card (`https://evi.wtf/embed/<profile>`) and a button that opens
+- The dock has a **Music** button, and `M` opens the same view. It is **full
+  screen**, like the game viewer. It shows the live Evi card
+  (`https://evi.wtf/embed/<profile>`) and a button that opens
   `https://evi.wtf/home` in a tab, signed out, where the visitor makes their
   own account and stays signed in.
 - Why not frame Evi directly: `/`, `/home` and `/song/…` send
   `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'`, so the browser
   blocks them. Only `/embed/<profile>` allows framing, and that draws a small
   player card, not the site.
-- Why the tunnels are not used here: Opium, Vaultedd and Serum are decoy study
-  pages. Opium loads a fake "APStudy" page and its proxy script fails; it also
-  redirects to clever.com. Framing one inside the music view took the tab to
-  clever.com, so the view no longer loads a tunnel.
+- Why the tunnels are not used here: Opium, Vaultedd and Serum answer with a
+  decoy study page, and their proxy scripts fail in a frame. The music view
+  used to frame Opium; the user reported that closing it took the tab to
+  clever.com, and the view no longer loads a tunnel.
 - The tunnel iframe in `proxy.html` is sandboxed without `allow-popups`, so a
   decoy page cannot open a window that replaces the tab.
 - The same view is used by `proxy.html` (the rail music button). Classes are

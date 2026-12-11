@@ -13,13 +13,10 @@
     var CONFIG_KEY = 'wm.config.v5';
     var LEGACY_KEY = 'wm.config.v3';
 
-    /* the view runs proxy.html?embed=1 in its frame; do not build a second copy there */
-    if (new URLSearchParams(location.search).get('embed') === '1') return;
-
     var config = {};
     try { config = JSON.parse(localStorage.getItem(CONFIG_KEY) || localStorage.getItem(LEGACY_KEY) || '{}') || {}; } catch (e) { config = {}; }
 
-    var profile = (config.eviUser || 'evi').replace(/[^a-z0-9_.-]/gi, '') || 'evi';
+    var profile = 'evi';
 
     var view = document.createElement('section');
     view.className = 'wmv';
@@ -36,13 +33,16 @@
         '<button type="button" class="wmv-x" id="wmvClose" aria-label="Close music" title="Close (Esc)">&times;</button>' +
         '</div>' +
         '<div class="wmv-stage">' +
-        '<iframe class="wmv-card" id="wmvCard" title="Evi player" src="https://evi.wtf/embed/' + profile + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; microphone; camera"></iframe>' +
+        '<iframe class="wmv-card" id="wmvCard" title="Evi player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; microphone; camera"></iframe>' +
         '<p class="wmv-note">Live from <b>evi.wtf</b>. The site opens signed out — make your own account there and it stays signed in.</p>' +
         '<a class="wmv-cta" href="https://evi.wtf/home" target="_blank" rel="noopener">Open Evi</a>' +
         '</div>';
     document.body.appendChild(view);
 
+    var card = view.querySelector('#wmvCard');
+
     function open() {
+        if (!card.getAttribute('src')) card.src = 'https://evi.wtf/embed/' + profile;
         view.classList.add('open');
         view.setAttribute('aria-hidden', 'false');
         document.body.classList.add('wmv-lock');

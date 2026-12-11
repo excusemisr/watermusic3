@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./music.css?v=11">
+<link rel="stylesheet" href="./music.css?v=12">
 <style>
 :root{
     --bg:#08080b;
@@ -572,7 +572,7 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
         if (typing) return;
         if (e.key === 'r' || e.key === 'R') { $('reloadBtn').click(); return; }
         if (e.key === 'f' || e.key === 'F') { $('fullBtn').click(); return; }
-        if (e.key === 'Escape') { closeMusic(); return; }
+        if (e.key === 'Escape') { return; }
         if (/^[0-9]$/.test(e.key)) { var n = NODES[Number(e.key) - 1]; if (n) open(n); }
     });
 
@@ -582,6 +582,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     open(current);
 })();
 </script>
-<script src="./music.js?v=11"></script>
+<script src="./music.js?v=12"></script>
 </body>
 </html>
