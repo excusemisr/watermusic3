@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./music.css?v=6">
+<link rel="stylesheet" href="./music.css?v=9">
 <style>
 :root{
     --bg:#08080b;
@@ -244,7 +244,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     .node-tab{width:auto;height:38px;border-radius:11px;padding:0 11px 0 6px;gap:7px}
     .node-tab.on::after{display:none}
     .keys{display:none}
-    .node-tab.on::after{display:none}
     .rail-btn{width:38px;height:38px}
     .main{padding:10px 10px 0}
     .go-form{height:44px}
@@ -253,7 +252,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     .stage{margin-bottom:10px;border-radius:14px}
     .pill{bottom:10px;height:36px;font-size:11.5px}
     .veil h1{font-size:19px}
-    .music{right:8px;left:8px;bottom:8px;width:auto}
 }
 /* ?embed=1 — the frame only, for the music view */
 body.embed .rail,body.embed .command,body.embed .keys,body.embed .pill,body.embed .joke{display:none}
@@ -587,12 +585,11 @@ body.embed .stage{margin:0;border:0;border-radius:0}
     /* ---------- boot: open Opium straight away ---------- */
     renderRail();
     setPill('starting');
-    /* ?open=<url> sends the tunnel straight at a site, ?embed=1 drops the chrome */
+    /* ?embed=1 drops the chrome, for the music view */
     if (params.get('embed') === '1') document.body.classList.add('embed');
-    var startUrl = params.get('open');
-    if (!startUrl || !openLink(startUrl)) open(current);
+    open(current);
 })();
 </script>
-<script src="./music.js?v=6"></script>
+<script src="./music.js?v=9"></script>
 </body>
 </html>

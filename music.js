@@ -12,6 +12,9 @@
     var CONFIG_KEY = 'wm.config.v5';
     var LEGACY_KEY = 'wm.config.v3';
 
+    /* the view runs proxy.html?embed=1 in its frame; do not build a second copy there */
+    if (new URLSearchParams(location.search).get('embed') === '1') return;
+
     var config = {};
     try { config = JSON.parse(localStorage.getItem(CONFIG_KEY) || localStorage.getItem(LEGACY_KEY) || '{}') || {}; } catch (e) { config = {}; }
 
@@ -25,12 +28,12 @@
     view.innerHTML =
         '<div class="wmv-bar">' +
         '<b>Music</b>' +
-        '<span class="wmv-hint">Type <em>evi.wtf</em>, then sign in. It stays signed in.</span>' +
+        '<span class="wmv-hint">Type <em>evi.wtf</em>, then sign in. Slow? Use Open in a tab.</span>' +
         '<a class="wmv-link" href="https://evi.wtf/home" target="_blank" rel="noopener">Open in a tab</a>' +
         '<button type="button" class="wmv-reload" id="wmvReload" aria-label="Reload the tunnel" title="Reload the tunnel">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' +
         '</button>' +
-        '<button type="button" class="wmv-x" id="wmvClose" aria-label="Close music">&times;</button>' +
+        '<button type="button" class="wmv-x" id="wmvClose" aria-label="Close music" title="Close (Esc)">&times;</button>' +
         '</div>' +
         '<div class="wmv-frame"><iframe id="wmvFrame" title="Evi through the tunnel" allow="autoplay; clipboard-write; encrypted-media; fullscreen; microphone; camera"></iframe></div>';
     document.body.appendChild(view);

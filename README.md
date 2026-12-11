@@ -221,20 +221,14 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
   (mint on the active one), the link bar above the stage, and a floating pill at the bottom
   of the stage with the node name, the load time and a *next tunnel* button.
   Keys: `1`–`3` tunnels, `/` link, `R` reload, `F` fullscreen, `M` music.
-- **Evi music dock.** Evi refuses to be framed (`frame-ancestors 'self'`), so
-  the dock uses its API instead: search, artwork and playback through the
-  signed stream link. The API answers only a **publishable** key (`evi_pk_…`)
-  from an origin registered with Evi, so the key is pasted into the dock and
-  kept in `wm.config.v5.eviKey` — that browser only, never in the repo.
-  Without a key the dock shows the two steps and a link to evi.wtf.
 - The Oscar Molloy / Louis Sinclair line now sits in the idle state of the
   stage. Edit it in the `#veil` block of `proxy.html`; the locked build reads
   `_vault/proxy-src.html`, so change both if the gate should say the same thing.
 
 **Music panel — `music.js` + `music.css`**
 
-- The dock has a **Music** button, and `M` opens the same panel. It slides in
-  from the right side of the page.
+- The dock has a **Music** button, and `M` opens the same view. It fills the
+  window, like the game viewer.
 - The view is **full screen**, like the game viewer. It runs `proxy.html?embed=1`
   in a frame, so the Opium tunnel is inside it: type `evi.wtf` in the tunnel
   and the real site opens, signed out, and the visitor makes their own account.
