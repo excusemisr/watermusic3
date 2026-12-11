@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..800&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./music.css?v=9">
+<link rel="stylesheet" href="./music.css?v=11">
 <style>
 :root{
     --bg:#08080b;
@@ -253,12 +253,6 @@ html[data-theme="light"] .pill .mini{border-color:rgba(0,0,0,.12);background:rgb
     .pill{bottom:10px;height:36px;font-size:11.5px}
     .veil h1{font-size:19px}
 }
-/* ?embed=1 — the frame only, for the music view */
-body.embed .rail,body.embed .command,body.embed .keys,body.embed .pill,body.embed .joke{display:none}
-body.embed .deck{grid-template-columns:minmax(0,1fr)}
-body.embed .main{padding:0;gap:0}
-body.embed .stage{margin:0;border:0;border-radius:0}
-
 @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
@@ -312,7 +306,7 @@ body.embed .stage{margin:0;border:0;border-radius:0}
         </div>
 
         <div class="stage" id="stage">
-            <iframe id="frame" title="Proxy view" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals" allowfullscreen></iframe>
+            <iframe id="frame" title="Proxy view" sandbox="allow-forms allow-scripts allow-same-origin allow-modals" allowfullscreen></iframe>
 
             <div class="veil" id="veil">
                 <span class="kicker" id="veilKicker">tunnel</span>
@@ -585,11 +579,9 @@ body.embed .stage{margin:0;border:0;border-radius:0}
     /* ---------- boot: open Opium straight away ---------- */
     renderRail();
     setPill('starting');
-    /* ?embed=1 drops the chrome, for the music view */
-    if (params.get('embed') === '1') document.body.classList.add('embed');
     open(current);
 })();
 </script>
-<script src="./music.js?v=9"></script>
+<script src="./music.js?v=11"></script>
 </body>
 </html>
