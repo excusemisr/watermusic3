@@ -284,6 +284,17 @@ the address folders it printed — and delete the folders from the previous buil
 the same machine cleans up after itself). Change `POOL` in the script to publish
 more or fewer addresses.
 
+**Doki Doki Literature Club (id 883)**
+
+- The card is in `data/zones.json` and `CATALOG_IDS`, with a local cover at
+  `gamehosting/ddlc/cover.png`.
+- The game itself is **not** in this repo: the Ren'Py web port is about 200 MB,
+  so the card opens `https://emeraldgreenr.github.io/` in a new tab (the same
+  route the Discord card uses). Mirror it into `gamehosting/` if it should be
+  local.
+- `ZONES_CACHE_KEY` is now `wm.zones.v3` and the manifest is fetched with
+  `?v=3`, so a browser with the old 855-entry copy picks up new games.
+
 **Card fixes**
 
 - A tile is a real **`<button>` covering the card** with the star as a sibling `button` on top, instead of an `article` with `role="button"` wrapping a `button`. The old markup nested interactive controls, which is invalid and unlabelled in screen readers — the star now reads "Star Gunspin", not "Star game". The focus ring moved to `.card:focus-within`.

@@ -35,7 +35,7 @@
     };
     // the manifest ships with the site, so the shelf loads even with every CDN blocked
     const ZONES_URLS = [
-        ROOT + 'data/zones.json',
+        ROOT + 'data/zones.json?v=3',
         'https://cdn.jsdelivr.net/gh/gnmathcopy/assets@main/zones.json',
         'https://raw.githubusercontent.com/gnmathcopy/assets/main/zones.json'
     ];
@@ -44,7 +44,7 @@
     const SOUNDBOARD_URL = ROOT + 'soundboard/index.html';
     const CONFIG_KEY = 'wm.config.v5';
     const RISK_KEY = 'wm.risk.ok';
-    const ZONES_CACHE_KEY = 'wm.zones.v2';
+    const ZONES_CACHE_KEY = 'wm.zones.v3';
     const FAV_KEY = 'wm.favorites';
     const RECENT_KEY = 'wm.recent';
     const GAME_CACHE = 'wm-games-v1';
@@ -85,10 +85,10 @@
         '445', '446', '448', '449', '450', '451', '456', '457', '460', '461', '465', '466',
         '467', '468', '470', '471', '474', '481', '489', '490', '501', '505', '506', '507',
         '508', '512', '520', '524', '542', '547', '548', '549', '550',
-        '554', '559', '569', '585'
+        '554', '559', '569', '585', '883'
     ]);
     // work, but only when they get their own tab
-    const FORCE_TAB_IDS = new Set(['264', '26', '44', '448']);
+    const FORCE_TAB_IDS = new Set(['264', '26', '44', '448', '883']);
     // what to show if recommended.html cannot be read (file:// or offline)
     const RECOMMENDED_FALLBACK = [
         { id: '179', name: 'Soundboard' },
@@ -1730,6 +1730,7 @@
         const keys = snapshotKeys();
         // the game catalog is a cache, not progress; it is refetched on any device
         delete keys['wm.zones.v2'];
+        delete keys['wm.zones.v3'];
         return keys;
     }
     async function syncPull(acct) {
