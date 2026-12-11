@@ -288,10 +288,11 @@ more or fewer addresses.
 
 - The card is in `data/zones.json` and `CATALOG_IDS`, with a local cover at
   `gamehosting/ddlc/cover.png`.
-- The game itself is **not** in this repo: the Ren'Py web port is about 200 MB,
-  so the card opens `https://emeraldgreenr.github.io/` in a new tab (the same
-  route the Discord card uses). Mirror it into `gamehosting/` if it should be
-  local.
+- The game is **hosted here**: `gamehosting/ddlc/` holds the Ren'Py web build
+  (107 MB — `index.html`, `renpy.js`, `renpy.wasm`, `renpy.data`, `game.zip`,
+  the service worker and icons). The card opens it in the page, no redirect.
+  The unpacked `game/` folder from the port is not copied: the engine reads
+  `game.zip`.
 - `ZONES_CACHE_KEY` is now `wm.zones.v3` and the manifest is fetched with
   `?v=3`, so a browser with the old 855-entry copy picks up new games.
 
