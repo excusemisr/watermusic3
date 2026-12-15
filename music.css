@@ -1,69 +1,161 @@
 /* ============================================================
    watermusic · music view
-   Full-screen layer with the live Evi card and a button to the site.
-   Classes are prefixed wmv-.
+   Full-screen radio player (music.js). Classes are prefixed wmv-.
    ============================================================ */
 .wmv{
+    --wv-ink:#eef1f3;
+    --wv-dim:#9aa2a9;
+    --wv-faint:#7c858e;
+    --wv-line:rgba(255,255,255,.09);
+    --wv-line-2:rgba(255,255,255,.16);
+    --wv-accent:var(--accent,#d7ff3e);
+    --wv-accent-rgb:var(--accent-rgb,215,255,62);
     position:fixed;inset:0;z-index:300;
     display:flex;flex-direction:column;
-    background:#08080b;
+    background:#08080b;color:var(--wv-ink);
+    font-family:var(--font,system-ui,sans-serif);
     opacity:0;visibility:hidden;pointer-events:none;
-    transition:opacity .18s ease, visibility .18s ease;
+    transition:opacity .18s ease,visibility .18s ease;
 }
 .wmv.open{opacity:1;visibility:visible;pointer-events:auto}
 body.wmv-lock{overflow:hidden}
 
-/* the dock button that opens it */
+/* the dock / rail button that opens it */
 .dock-btn.on{color:var(--mint-ink);background:var(--mint-soft);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.22)}
 
 .wmv-bar{
     display:flex;align-items:center;gap:12px;flex:none;
-    height:52px;padding:0 12px 0 16px;
-    border-bottom:1px solid var(--ui-line-2);
-    background:rgba(10,11,15,.92);
+    height:54px;padding:0 12px 0 18px;
+    border-bottom:1px solid var(--wv-line);
+    background:rgba(10,11,15,.94);
 }
-.wmv-bar b{font:600 14.5px/1 var(--display);letter-spacing:-.01em;flex:none}
+.wmv-bar b{font:600 14.5px/1 var(--display,var(--font));letter-spacing:-.01em;flex:none}
 .wmv-hint{
-    font:400 12.5px/1.3 var(--font);color:var(--ui-dim);
+    font:400 12.5px/1.3 var(--font);color:var(--wv-dim);
     min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
-.wmv-open{
-    margin-left:auto;flex:none;font:500 12.5px/1 var(--font);color:var(--mint-ink);
-    text-decoration:none;border-bottom:1px solid var(--mint-line);padding-bottom:2px;
-}
 .wmv-x{
-    width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;
-    border:1px solid var(--ui-line);background:none;color:var(--ui-dim);
-    cursor:pointer;font-size:17px;line-height:1;
+    margin-left:auto;width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;
+    border:1px solid var(--wv-line);background:none;color:var(--wv-dim);
+    cursor:pointer;font-size:18px;line-height:1;
+    transition:color .15s,border-color .15s,background .15s;
 }
-.wmv-x:hover{color:var(--ui-ink);background:var(--ui-raised);border-color:var(--ui-line-2)}
+.wmv-x:hover{color:var(--wv-ink);background:rgba(255,255,255,.06);border-color:var(--wv-line-2)}
+.wmv-x:focus-visible{outline:2px solid rgba(var(--wv-accent-rgb),.6);outline-offset:2px}
 
 .wmv-stage{
-    flex:1;min-height:0;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:18px;padding:24px;
-    background:radial-gradient(120% 90% at 50% 0%,rgba(215,255,62,.05),transparent 60%),#08080b;
+    flex:1;min-height:0;overflow-y:auto;
+    display:flex;padding:20px 16px 34px;
+    background:
+        radial-gradient(110% 70% at 50% -8%,rgba(var(--wv-accent-rgb),.065),transparent 58%),
+        #08080b;
 }
-.wmv-card{
-    width:420px;max-width:100%;height:140px;border:0;border-radius:14px;
-    background:#0d0e12;box-shadow:0 18px 50px rgba(0,0,0,.55);
+.wmv-wrap{width:min(920px,100%);margin:auto}
+
+.wmv-player{
+    display:flex;flex-direction:column;gap:16px;
+    padding:20px 22px 18px;border-radius:18px;
+    border:1px solid var(--wv-line);
+    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%,rgba(255,255,255,.035));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 30px 60px -44px rgba(0,0,0,.9);
 }
-.wmv-note{
-    margin:0;max-width:420px;text-align:center;
-    font:400 13px/1.5 var(--font);color:var(--ui-dim);
+.wmv-head{display:flex;align-items:center;gap:16px;min-width:0}
+.wmv-art{
+    width:84px;height:84px;flex:none;border-radius:15px;display:grid;place-items:center;
+    font:700 34px/1 var(--display,var(--font));letter-spacing:-.03em;text-transform:uppercase;
+    color:var(--wv-tint,#d7ff3e);
+    background:
+        radial-gradient(120% 120% at 22% 12%,color-mix(in srgb,var(--wv-tint,#d7ff3e) 34%,transparent),transparent 62%),
+        linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.015));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
 }
-.wmv-note b{color:var(--ui-ink);font-weight:600}
-.wmv-cta{
-    display:inline-flex;align-items:center;justify-content:center;
-    height:44px;padding:0 22px;border-radius:12px;
-    background:var(--mint);color:#0b0d0a;
-    font:600 14px/1 var(--display);text-decoration:none;
+.wmv-meta{min-width:0;flex:1}
+.wmv-kicker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.wmv-genre{font:600 10.5px/1 var(--font);letter-spacing:.09em;text-transform:uppercase;color:var(--wv-tint,#d7ff3e)}
+.wmv-sep{color:#4b525a;font-size:11px;line-height:1}
+.wmv-status{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1.2 var(--font);color:var(--wv-dim)}
+.wmv-status i{width:6px;height:6px;border-radius:50%;background:#697079;flex:none;transition:background .2s,box-shadow .2s}
+.wmv-status[data-state="playing"]{color:var(--wv-ink)}
+.wmv-status[data-state="playing"] i{background:var(--wv-accent);box-shadow:0 0 0 3px rgba(var(--wv-accent-rgb),.16)}
+.wmv-status[data-state="connecting"] i{background:#f2c46d;animation:wmv-pulse 1s ease-in-out infinite}
+.wmv-status[data-state="error"]{color:#ff9a9a}
+.wmv-status[data-state="error"] i{background:#ff6b6b}
+@keyframes wmv-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.wmv-name{margin:0 0 6px;font:600 clamp(22px,3vw,30px)/1.08 var(--display,var(--font));letter-spacing:-.025em;color:#f5f7f8}
+.wmv-blurb{margin:0;font:400 13.5px/1.5 var(--font);color:var(--wv-dim);max-width:56ch}
+
+.wmv-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:15px;border-top:1px solid rgba(255,255,255,.07)}
+.wmv-transport{display:flex;align-items:center;gap:9px}
+.wmv-ic{
+    width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;
+    border:1px solid var(--wv-line);background:rgba(255,255,255,.03);color:#cfd5da;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s;
 }
-.wmv-cta:hover{filter:brightness(1.05)}
+.wmv-ic:hover{background:rgba(255,255,255,.07);border-color:var(--wv-line-2);color:#fff}
+.wmv-ic:focus-visible,.wmv-play:focus-visible{outline:2px solid rgba(var(--wv-accent-rgb),.65);outline-offset:2px}
+.wmv-ic.sm{width:32px;height:32px;border-color:transparent;background:none;border-radius:9px;color:var(--wv-dim)}
+.wmv-ic.sm:hover{background:rgba(255,255,255,.06);border-color:transparent;color:#fff}
+.wmv-play{
+    width:54px;height:54px;flex:none;border-radius:50%;border:0;cursor:pointer;
+    display:grid;place-items:center;background:var(--wv-accent);color:#0b0d0a;
+    box-shadow:0 10px 26px -12px rgba(var(--wv-accent-rgb),.7);
+    transition:transform .15s,filter .15s;
+}
+.wmv-play:hover{filter:brightness(1.06)}
+.wmv-play:active{transform:scale(.95)}
+.wmv-vol{display:flex;align-items:center;gap:9px;margin-left:auto;flex:1 1 180px;max-width:250px}
+#wmvVol{
+    -webkit-appearance:none;appearance:none;flex:1;min-width:0;height:4px;border-radius:99px;margin:0;cursor:pointer;
+    background:linear-gradient(90deg,var(--wv-accent) 0 var(--fill,70%),rgba(255,255,255,.15) var(--fill,70%) 100%);
+    outline:none;
+}
+#wmvVol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;border:0;background:#eef1f3;box-shadow:0 1px 5px rgba(0,0,0,.55);cursor:pointer}
+#wmvVol::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:0;background:#eef1f3;box-shadow:0 1px 5px rgba(0,0,0,.55);cursor:pointer}
+#wmvVol::-moz-range-track{height:4px;border-radius:99px;background:transparent}
+#wmvVol:focus-visible{outline:2px solid rgba(var(--wv-accent-rgb),.6);outline-offset:6px}
+.wmv-volnum{min-width:22px;text-align:right;font:500 12px/1 var(--font-mono,ui-monospace,monospace);color:var(--wv-dim);flex:none}
+
+.wmv-pick{margin-top:18px}
+.wmv-pick-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 3px 10px}
+.wmv-pick-head > span:first-child{font:600 13px/1 var(--display,var(--font));letter-spacing:-.01em;color:#d6dce1}
+.wmv-count{font:500 11px/1 var(--font-mono,ui-monospace,monospace);color:var(--wv-faint)}
+.wmv-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wmv-st{
+    display:flex;flex-direction:column;gap:5px;text-align:left;
+    padding:11px 13px 12px;border-radius:12px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.026);
+    color:var(--wv-ink);font-family:inherit;
+    transition:border-color .15s,background .15s;
+}
+.wmv-st:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.wmv-st:focus-visible{outline:2px solid rgba(var(--wv-accent-rgb),.65);outline-offset:2px}
+.wmv-st.on{border-color:rgba(var(--wv-accent-rgb),.45);background:linear-gradient(160deg,rgba(var(--wv-accent-rgb),.13),rgba(255,255,255,.03))}
+.wmv-st-top{display:flex;align-items:center;gap:8px;min-width:0}
+.wmv-st-dot{width:7px;height:7px;border-radius:50%;background:var(--tint,#d7ff3e);flex:none;opacity:.9}
+.wmv-st.on .wmv-st-dot{box-shadow:0 0 0 3px color-mix(in srgb,var(--tint,#d7ff3e) 26%,transparent),0 0 10px var(--tint,#d7ff3e);opacity:1}
+.wmv-st-name{flex:1;min-width:0;font:600 13.5px/1.2 var(--display,var(--font));letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wmv-st-genre{
+    flex:none;font:600 9.5px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;
+    color:var(--wv-dim);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:4px 7px;
+}
+.wmv-st-blurb{font:400 12px/1.45 var(--font);color:#8a939c}
+.wmv-st.on .wmv-st-blurb{color:#aeb6be}
+.wmv-foot{margin:16px 0 0;text-align:center;font:400 11.5px/1.5 var(--font);color:#6f7882}
 
 @media (max-width:720px){
-    .wmv-bar{height:48px;gap:8px;padding:0 8px 0 12px}
-    .wmv-hint{font-size:11.5px}
-    .wmv-open{font-size:11.5px}
-    .wmv-stage{gap:14px;padding:18px}
-    .wmv-card{height:132px}
+    .wmv-bar{height:48px;gap:8px;padding:0 8px 0 14px}
+    .wmv-hint{display:none}
+    .wmv-stage{padding:14px 12px 26px}
+    .wmv-player{padding:16px 15px 15px;border-radius:16px;gap:14px}
+    .wmv-head{gap:13px;align-items:flex-start}
+    .wmv-art{width:64px;height:64px;border-radius:12px;font-size:26px}
+    .wmv-name{font-size:22px}
+    .wmv-blurb{font-size:13px}
+    .wmv-controls{gap:12px}
+    .wmv-vol{margin-left:0;max-width:none;flex:1 1 100%}
+    .wmv-list{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+    .wmv,.wmv *{transition:none !important;animation:none !important}
 }

@@ -3,6 +3,11 @@
 A static games portal: a hand-picked catalog, an in-page game viewer and a
 drop-in `gamehosting/` folder for your own games. No build step.
 
+Live: <https://watermusic.vercel.app> (Vercel) and
+<https://excusemisr.github.io/watermusic3/> (GitHub Pages). The 3kh0 mirror is
+served from five Pages repos, `https://excusemisr.github.io/watermusic-games-1/`
+through `-5`.
+
 ```bash
 python -m http.server 8123
 # then open http://127.0.0.1:8123/
@@ -144,8 +149,10 @@ python -m http.server 8123
 - Every shard is a normal repo root: `.nojekyll`, a small `index.html` listing
   its games, `shard.json`, and the games at `gamehosting/3kh0/<slug>/` — the
   same path they had here, so nothing in the pages changed.
-- Project pages all live on `https://<user>.github.io/<repo>/`, so the shards are
-  **the same origin as the shelf**. No CORS, no proxy, no special headers.
+- All five repos are published with Pages on (`main` / root):
+  `https://excusemisr.github.io/watermusic-games-1/` … `-5`. The shelf reads them
+  through `data/shards.json`. GitHub Pages sends `Access-Control-Allow-Origin: *`,
+  so the Vercel build can fetch the same map.
 - `gamehosting/3kh0/` and `dist/` are git-ignored: the shelf repo carries the
   code, the shards carry the gigabytes.
 - **Local development is unchanged** — on `localhost` the site uses the copy on
@@ -156,8 +163,9 @@ python -m http.server 8123
   python scripts/mirror-3kh0.py     # refresh the folder on disk
   python scripts/split-shards.py    # re-balance and rewrite data/shards.json
   ```
-  Then push each `dist/shard-N/` (each folder is already its own repo root) and
-  enable **Pages → Deploy from a branch → main / (root)**.
+  Then push each `dist/shard-N/` to its repo (each folder is its own repo root,
+  remote `https://github.com/excusemisr/watermusic-games-N.git`). Pages is
+  already on, so the new files go live on the next build.
 - Order matters on a first setup: publish the five shard repos **before** the
   shelf, or the shelf will point at URLs that are still empty.
 
@@ -227,21 +235,21 @@ hit the other. Duplicate keys are now suffixed (`cdn:1`, `cdn:1-2`).
 
 **Music panel — `music.js` + `music.css`**
 
-- The dock has a **Music** button, and `M` opens the same view. It is **full
-  screen**, like the game viewer. It shows the live Evi card
-  (`https://evi.wtf/embed/<profile>`) and a button that opens
-  `https://evi.wtf/home` in a tab, signed out, where the visitor makes their
-  own account and stays signed in.
-- Why not frame Evi directly: `/`, `/home` and `/song/…` send
-  `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'`, so the browser
-  blocks them. Only `/embed/<profile>` allows framing, and that draws a small
-  player card, not the site.
-- Why the tunnels are not used here: Opium, Vaultedd and Serum answer with a
-  decoy study page, and their proxy scripts fail in a frame. The music view
-  used to frame Opium; the user reported that closing it took the tab to
-  clever.com, and the view no longer loads a tunnel.
-- The tunnel iframe in `proxy.html` is sandboxed without `allow-popups`, so a
-  decoy page cannot open a window that replaces the tab.
+- The dock has a **Music** button, and `M` opens the same view from the main
+  page or the proxy hub. It is **full screen**, like the game viewer.
+- It is our own radio player: twelve public stations played straight into an
+  `<audio>` element. SomaFM (Groove Salad, Lush, Deep Space One, Fluid, Beat
+  Blender, Indie Pop Rocks, Underground 80s), Nightride FM (Nightride), Radio
+  France (FIP, FIP Jazz, FIP Groove) and Radio Paradise. No widget, no frame,
+  no account, and nothing streams until play is pressed.
+- Controls: play/pause, previous/next station, click a station card to switch,
+  and a volume slider with mute. Media keys work through the Media Session API
+  where the browser supports it.
+- The last station, volume, mute and whether it was playing are saved in
+  `localStorage` under `wm.radio.v1`. Closing the view pauses the stream; opening
+  it again resumes that station.
+- To change the list, edit `STATIONS` at the top of `music.js`: `name`, `genre`,
+  `blurb`, the stream `url` (HTTPS) and a `tint` colour.
 - The same view is used by `proxy.html` (the rail music button). Classes are
   prefixed `wmv-` so they cannot collide with either shell.
 
